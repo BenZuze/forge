@@ -1,7 +1,17 @@
+// Interface exposed to the user via the command line.
+use clap::{Parser, Subcommand};
 use std::path::PathBuf;
 
-// Interface exposed to the user via the command line.
-use clap::Subcommand;
+#[derive(Parser)]
+#[command(
+    name = "forge",
+    version,
+    about = "A simple C++ project scaffolding and CMake build tool"
+)]
+pub struct Cli {
+    #[command(subcommand)]
+    pub command: Commands,
+}
 
 #[derive(Subcommand)]
 pub enum Commands {

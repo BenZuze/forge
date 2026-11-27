@@ -33,6 +33,17 @@ pub enum Commands {
         standard: u16,
     },
 
+    /// Build a CMake project
+    Build {
+        /// Project directory
+        #[arg(default_value = ".")]
+        path: PathBuf,
+
+        /// Build using the Release configuration
+        #[arg(long)]
+        release: bool,
+    },
+
     /// Remove generated build files
     Clean {
         /// Project directory
